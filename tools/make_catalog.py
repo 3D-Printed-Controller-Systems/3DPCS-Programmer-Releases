@@ -5,8 +5,9 @@ The 3DPCS Controller Tool's Pack Manager downloads catalog.json: it lists every 
 is Official in the app when its exact file hash is in this catalog (current or older version).
 
 - Add a pack:     drop the .3dpack into packs/ and push.
-- Update a pack:  replace the file with the new version (higher "version" in its manifest) and push. The old file's
-                  hash moves to "older", so copies people already have still count as official and show Update.
+- Update a pack:  add the new version's file (higher "version" in its manifest) and push; the older file can stay.
+                  The newest version of each id is the one offered; every other version's hash goes in "older", so
+                  copies people already have still count as official and show Update. (Replacing the file works too.)
 - Flavor text:    notes.json maps a pack id to one short line the Pack Manager shows under its name
                   ("Requires LEDs"); edit it like any file.
 - Can't run together: rules.json lists pairs of pack ids whose mods must never be on at the same time in one
@@ -73,19 +74,27 @@ def main():
     for a, b in rules.get("conflicts", []):
         clash.setdefault(a, set()).add(b); clash.setdefault(b, set()).add(a)
     new = {}
+    found = {}                          # id -> every version in packs/ (an update can sit beside the older files)
     for f in sorted(x for x in PACKS.iterdir() if x.is_file() and not x.name.startswith(".")):
         e = read(f)
-        if e["id"] in new: sys.exit(f"{f.name}: id {e['id']} is in packs/ twice (keep only the newest file)")
-        prev = old.get(e["id"])
+        for o in found.get(e["id"], []):
+            if o["version"] == e["version"]: sys.exit(f"{f.name}: version {e['version']} of {e['id']} is in packs/ twice")
+        found.setdefault(e["id"], []).append(e)
+    for pid, versions in found.items():
+        versions.sort(key=lambda x: ver(x["version"]))
+        e = versions[-1]
+        prev = old.get(pid)
         older = list(prev.get("older", [])) if prev else []
         if prev and prev["sha256"] != e["sha256"]:
             if ver(e["version"]) <= ver(prev["version"]):
-                sys.exit(f"{f.name}: the file changed but its version {e['version']} is not higher than {prev['version']}")
+                sys.exit(f"{e['url']}: the file changed but its version {e['version']} is not higher than {prev['version']}")
             older.append({"version": prev["version"], "sha256": prev["sha256"]})
+        for o in versions[:-1]:             # older files still in packs/
+            if not any(x["sha256"] == o["sha256"] for x in older): older.append({"version": o["version"], "sha256": o["sha256"]})
         if older: e["older"] = older
-        if notes.get(e["id"]): e["note"] = notes[e["id"]]
-        if clash.get(e["id"]): e["conflicts"] = sorted(clash[e["id"]])
-        new[e["id"]] = e
+        if notes.get(pid): e["note"] = notes[pid]
+        if clash.get(pid): e["conflicts"] = sorted(clash[pid])
+        new[pid] = e
     for pid, p in old.items():          # file removed: retired, still trusted
         if pid not in new:
             r = {k: v for k, v in p.items() if k not in ("url",)}
