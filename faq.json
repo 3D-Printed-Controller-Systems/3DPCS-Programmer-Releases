@@ -1,0 +1,15 @@
+{
+  "format": "3dpcs-faq",
+  "version": 1,
+  "groups": ["Getting started", "Playing", "Making your own", "Fixing things"],
+  "questions": [
+    { "id": "add", "group": "Getting started", "q": "How do I set up a new controller?", "a": "Click Add a controller, pick what you built and plug in the USB cable. The app finds your controller and installs what it needs.", "words": "new kit board firmware install plug connect", "open": "add" },
+    { "id": "not-found", "group": "Fixing things", "q": "My controller isn’t showing up", "a": "Hold the BOOTSEL button on the board while you plug in the USB cable, then let go. If nothing changes, try another cable: some only charge.", "words": "missing not found detect bootsel cable usb", "open": "add" },
+    { "id": "colors", "group": "Playing", "q": "How do I change my light colors?", "a": "Open your controller from Home and go to its lights. Packages has ready-made palettes too.", "words": "led lights palette color fret", "open": "packs" },
+    { "id": "compat", "group": "Playing", "q": "Which games and consoles work?", "a": "The Compatibility page lists every console and computer with how well each one works.", "words": "xbox playstation switch wii pc console game works", "open": "compat" },
+    { "id": "remix", "group": "Making your own", "q": "Can I make my own frame or headstock?", "a": "Yes. Start a remix from one of our shapes or from your own picture, then print the result or design on it.", "words": "remix custom shape svg picture headstock frame", "open": "remix" },
+    { "id": "design", "group": "Making your own", "q": "How do I put artwork on my controller?", "a": "Start a design, pick your controller, then add pictures, text and colors. Export gives you plates ready to print.", "words": "art sticker picture paint design decorate", "open": "design" },
+    { "id": "print", "group": "Making your own", "q": "I just want to print one", "a": "Click Print, pick the size, frame and headstock, and the plates land on your desktop.", "words": "3mf plates bambu slicer stl export", "open": "print" },
+    { "id": "help", "group": "Fixing things", "q": "Where can I ask for help?", "a": "Join us on Discord. Someone is usually around.", "words": "support question contact chat", "open": "discord" }
+  ]
+}
