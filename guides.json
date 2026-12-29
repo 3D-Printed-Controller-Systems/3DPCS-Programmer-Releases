@@ -1,0 +1,42 @@
+{
+ "polybar": {
+  "name": "Polybar System",
+  "file": "polybar/Polybar-System-Build-Guide.pdf",
+  "revision": "2026-12-29",
+  "pages": 58,
+  "contents": [
+   {
+    "name": "Before you start",
+    "page": 1
+   },
+   {
+    "name": "Micro",
+    "page": 3
+   },
+   {
+    "name": "Mini",
+    "page": 12
+   },
+   {
+    "name": "Max",
+    "page": 24
+   },
+   {
+    "name": "Mini frame",
+    "page": 36
+   },
+   {
+    "name": "Max frame",
+    "page": 41
+   },
+   {
+    "name": "Headstock",
+    "page": 50
+   },
+   {
+    "name": "Whammy brake",
+    "page": 55
+   }
+  ]
+ }
+}
